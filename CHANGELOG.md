@@ -6,6 +6,8 @@
 - Added local and Fabric CI jobs, an independent review record, a bug tracker and a prioritised backlog.
 - Fixed cross-engine Unicode validation of blank profile names.
 - Added offline Fabric mod installation and in-place updates for Windows, macOS and Linux.
+- Added a pre-upload Linux installer smoke for executable mode, installed JAR integrity, idempotent reinstall and profile isolation.
+- Added the initial macOS-first Tauri launcher window scaffold with a React and TypeScript frontend.
 
 ## Planning handover (2026-12-13)
 - Captured product decisions, working brand and approved launcher concept.

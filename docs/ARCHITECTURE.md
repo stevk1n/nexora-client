@@ -1,5 +1,5 @@
-# Architecture — proposed, to validate before implementation
-Initial game target 26.1.2; Fabric and Java 25 baseline, version-specific Fabric Loom/Loader/API and official mappings must be verified. Do not blindly use 1.21 tutorials. Proposed launcher Tauri + React + TypeScript, Rust backend. Evaluate Windows-first dev testing (founder's actual OS unknown) and cross-platform distribution later. JSON versioned configuration initially; consider SQLite only with rationale. Private GitHub repo proposed, not created. No backend required for initial local launcher/client. Social/cosmetics/cloud later.
+# Architecture
+The initial game target is Minecraft 26.1.2. The Foundation client uses Fabric Loader and Java 25. See the [verification record](STATUS.md) for Loom and Fabric version evidence. The founder approved Tauri v2, React, TypeScript and Rust for the launcher, with macOS as the first native development and testing target. The initial configuration format is versioned JSON. The first local launcher slice requires no server backend. [Launcher decision](DECISIONS.md#adr-002--macos-first-launcher-stack)
 
 ## Proposed monorepo boundaries
 ```
@@ -30,7 +30,7 @@ launcher and client can consume. `tests/` checks the contract and Codex role
 configuration. See [ADR-001](DECISIONS.md#adr-001--foundation-boundaries) and
 the [compatibility report](STATUS.md#compatibility-and-blockers).
 
-The proposed launcher has a local profile repository inside the native
+The launcher design calls for a local profile repository inside the native
 boundary. The UI receives validated profile data and calls create, rename and
 select operations. The repository is the single writer and commits changes
 atomically. Derive instance paths from UUIDs beneath an app-owned directory.

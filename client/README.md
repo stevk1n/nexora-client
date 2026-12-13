@@ -25,6 +25,6 @@ Fabric API is optional for this check and is omitted from the build.
    Keep account data and game files on the test machine. This check is
    separate from a future Nexora sign-in and launch feature.
 
-The Cloud task verified the wrapper and Java entry point separately. Fabric
-Maven access blocked the full Gradle build, and the game boot is pending. See
-the [Foundation report](../docs/STATUS.md).
+GitHub Actions passed the Java 25 Loom build and packaged the Foundation JAR.
+The managed Cloud environment cannot reach Fabric Maven. The graphical game
+boot is pending. See the [Foundation report](../docs/STATUS.md).

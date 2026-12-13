@@ -65,6 +65,8 @@ jobs:
           cache: false
       - name: Package offline installers
         run: python3 ../installer/build.py --jar build/libs/nexora-foundation-*.jar
+      - name: Smoke-test the packaged Linux installer
+        run: bash ../installer/smoke-linux.sh ../installer/dist/Nexora-Installer-*-linux-amd64.zip build/libs/nexora-foundation-*.jar
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: nexora-development-installers

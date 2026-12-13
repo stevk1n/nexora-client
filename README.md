@@ -1,7 +1,7 @@
 # Nexora Client
 **Minecraft. Reimagined.** | v0.0.1 Foundation in development
 
-Nexora is an independent Minecraft Java client project with a planned standalone launcher, built-in modules, third-party Fabric mods, deep interface customisation and teach-by-demonstration gameplay automation. The initial target is Minecraft **26.1.2**. The current foundation includes a Fabric boot check, a launcher profile contract and automated checks.
+Nexora is an independent Minecraft Java client project with a planned standalone launcher, built-in modules, third-party Fabric mods, deep interface customisation and teach-by-demonstration gameplay automation. The initial target is Minecraft **26.1.2**. Foundation includes a Fabric boot check, a profile contract, an offline installer and a macOS-first launcher window scaffold.
 
 ## Start here
 1. Read `AGENTS.md` and `START_HERE.md`.
@@ -22,6 +22,7 @@ python -m venv .venv
 On Windows use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
 See the [Fabric build and desktop boot procedure](client/README.md) for Java 25 setup.
 For a simpler local install and update flow, use the [offline installer](installer/README.md).
+See the [launcher window smoke procedure](launcher/README.md) for the separate macOS check.
 
 ## Specification index
 - `docs/PRODUCT.md`: product and feature inventory

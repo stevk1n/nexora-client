@@ -44,4 +44,14 @@ trusted signing key and release channel.
 
 The Foundation CI workflow runs installer tests on Windows, Linux and macOS.
 After a successful Fabric build it packages the installer ZIPs as development
-workflow artifacts. Public distribution remains a separate release decision.
+workflow artifacts. Before uploading, the Linux runner executes the extracted
+x86-64 installer, installs and reinstalls into a temporary game directory and
+checks the installed JAR and receipt against the build output. Run the same
+check from the repository root on Linux x86-64 after packaging.
+
+```sh
+bash installer/smoke-linux.sh installer/dist/Nexora-Installer-*-linux-amd64.zip \
+  client/build/libs/nexora-foundation-*.jar
+```
+
+Public distribution remains a separate release decision.

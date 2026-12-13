@@ -50,3 +50,17 @@ thread limit.
 | NX-013 | Release Engineer | Exact 26.1.2 development JAR for the requested installer | Reproducible Java 25 build against official Loader source, SHA-256 and startup marker verified. |
 | NX-014 | QA | Installation, in-place update and isolation after installer implementation | Independent tests and Linux package smoke. Native Windows/macOS verification remains pending. |
 | NX-015 | Security | Filesystem and update integrity review | Receipt ownership, confined file operations and staging corrections reviewed. Development packages are unsigned. |
+
+## Recovery assignments
+
+The lead resumed coordination against GitHub `main` and loaded all ten role
+files. Independent Cloud specialists received the corresponding checked-in
+briefs. The launcher and release specialists have disjoint implementation
+paths. QA, Security, Performance and Innovation reviewed independently.
+
+| ID | Role | Result |
+| --- | --- | --- |
+| NX-007 | Launcher Developer, QA and Security | Added the approved macOS-first Tauri window scaffold in an isolated worktree. QA rebuilt and rendered the frontend independently. Security reviewed the dependency locks, loopback development URL and production CSP. The native macOS smoke is pending. |
+| NX-016 | Release, QA and Security | Recovered exact-commit CI evidence and the macOS runner cancellation annotation. Added and independently tested the Linux artifact smoke with temporary profile isolation. |
+| NX-017 | Performance | Reviewed the startup-only entry point and confirmed the packaging check has no game execution path. Matched desktop measurements await the first real boot. |
+| NX-018 | Innovation | Rechecked W3C keyboard, Prism instance-copy and ReplayMod preview references. Existing priorities stand. Verify Foundation keyboard workflows with VoiceOver on macOS. |

@@ -11,13 +11,14 @@
 | Professional project | Founder confirmed; wants coordinated AI team for development, bug testing and ideas |
 | Codex | Founder wants to move implementation there; this kit is the handoff |
 | Fabric, Java 25 | Planned baseline; exact toolchain pin and game test pending |
-| Tauri/React/TypeScript/Rust | Proposed, validate and approve |
+| Tauri v2, React, TypeScript and Rust | Founder approved, see ADR-002 |
 | Baritone/adaptive playback | Proposed follow-on; exact version compatibility/licence pending |
 | Tagline, palette/fonts, feature names | Working design from approved concept, subject to production refinement |
 | Roadmap and agent concurrency | Handover proposals, not founder-approved implementation decisions |
 | Competitive and automation separation | Proposed mandatory product safeguard, server rules apply |
-| GitHub private repo | Proposed, not created; founder approves remote/account |
-| OS/platform priorities, code licence, monetisation, app registration, public branding | Unresolved |
+| GitHub repository | Founder confirmed as persistent project record. Existing `stevk1n/nexora-client` is public. |
+| Initial desktop OS | Founder selected macOS, see ADR-002 |
+| Later platform priorities, code licence, monetisation, app registration, public branding | Unresolved |
 
 Future changes: append dated decision, status, rationale, alternatives and founder approval reference. Do not silently turn proposals into confirmed requirements.
 
@@ -45,3 +46,15 @@ founder decisions. Baritone remains optional pending runtime and dependency
 licence review after its exact-version source check. GitHub Actions workflow
 source is in the configured checkout; any remote changes remain subject to
 founder approval.
+
+## ADR-002 — macOS-first launcher stack
+
+**13 December 2026 · Founder approved during project recovery**
+
+Build and test the first native launcher slice on macOS using Tauri v2,
+React, TypeScript and Rust. The founder approved both the initial desktop OS
+and the proposed stack in the recovery conversation. Start with a native
+window smoke. Once verified, the Foundation slice is Home and Profiles with
+real profile persistence. ADR-001 still defines the shared profile contract
+and separate Fabric build boundary. Windows and Linux installer support
+continue under the existing workflow.

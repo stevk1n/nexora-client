@@ -2,13 +2,34 @@
 
 **13 December 2026 · In progress**
 
-The handover was imported into the configured Cloud checkout. The Foundation
-now has a Fabric boot-check project, a tested profile exchange contract and a
-two-job CI workflow. The desktop launcher, native profile persistence and
-graphical game boot are still pending. The approved Minecraft target, concepts
-and record-by-demonstration product requirements are in force.
+Recovery started from a clean checkout at GitHub `main` commit
+`c6a5eb943cba752c0524f43fa0a953782dbcd9d5`, the only commit at recovery.
+The uploaded ZIP is the earlier planning handover. Its checksums passed and
+the approved concept boards and ten specialist briefs match the repository
+byte for byte. The kickoff prompt and initial status in the ZIP record the
+original planning session. The GitHub checkout supplied the later implementation
+and agent handoffs. No open GitHub issues were returned during recovery.
 
-## Development report
+Foundation includes the Fabric boot-check project, the shared profile exchange
+contract, the standalone offline installer and GitHub Actions coverage.
+Minecraft Java 26.1.2, the standalone launcher, compatible Fabric mods,
+Modrinth, deep customisation and recording/replay remain the approved scope.
+The founder has now approved a macOS-first launcher using Tauri v2, React,
+TypeScript and Rust. Native profile persistence and graphical Minecraft boot
+are pending. [Source commit](https://github.com/stevk1n/nexora-client/commit/c6a5eb943cba752c0524f43fa0a953782dbcd9d5)
+
+## Hosted verification and recovery follow-up
+
+| Check | Result |
+| --- | --- |
+| Foundation GitHub Actions | Run `49130384779` completed with overall failure. Contracts, Linux and Windows installer tests, and the Java 25 Loom build and packaging passed. GitHub cancelled the macOS job before any steps ran because it could not assign a hosted macOS arm64 runner. The existing macOS matrix remains the verification path. [Actions run](https://github.com/stevk1n/nexora-client/actions/runs/49130384779) |
+| Hosted installer artifacts | Artifact `16682349072` matched GitHub's SHA-256. QA inspected all six ZIPs and ran the Linux amd64 executable against an isolated profile. Version reporting, install, idempotent reinstall, receipt digest and profile isolation passed. The installed Loom JAR has SHA-256 `624b27a7f01d017994bdd0ae50c00e3b90e8ac0651e8aa469c82bfa833d497f2`. Native execution of the Windows and macOS ZIPs remains unverified. [Artifacts](https://github.com/stevk1n/nexora-client/actions/runs/49130384779#artifacts) |
+| NX-016 · Automated package smoke | `installer/smoke-linux.sh` now gates workflow artifact upload on running the extracted Linux installer and comparing the installed JAR with the original build output. The smoke also checks executable permissions, repeat installation, receipt integrity and profile isolation. Independent QA passed on the original package and a fresh build from the recovered Loom JAR. It rejected a different JAR with the same version. The new workflow step awaits a hosted run. [Local procedure](../installer/README.md) |
+| NX-007 · Native launcher scaffold | Added a minimal Tauri window with locked Rust and npm dependencies and a React/TypeScript frontend. Independent `npm ci`, `npm run build` and Chromium rendering with the production policy passed, including size and overflow checks. Cargo resolved the lock and began compiling on Cloud Linux, then stopped at the missing GLib development dependency. The native macOS build and window launch await a Mac. [Native procedure](../launcher/README.md) |
+| Agent configuration and local tests | All ten TOML profiles and the four-thread configuration passed the seven Python tests. The trusted-project Codex strict startup check passed. Cloud workers received their corresponding checked-in briefs directly. Named discovery through the app-server UI remains unverified. Go 1.26.12 `go test -race -v ./...` (six tests), `go vet ./...`, Bash syntax validation and actionlint 1.7.12 passed. |
+| Game and performance | The successful hosted Loom build clears the build gate. The graphical game boot remains pending. Fabric Maven still returned HTTP 403 from the managed environment. The startup-only client entry point has no tick or render hooks. Actual startup, frame-time and memory measurements await a real desktop boot and matched runs. [Performance procedure](QUALITY.md#performance-baseline) |
+
+## Earlier Foundation development report
 
 | Deliverable | Evidence and state |
 | --- | --- |
@@ -22,18 +43,18 @@ and record-by-demonstration product requirements are in force.
 | Performance | No launcher or game performance measurements. The boot check logs once and introduces no tick loop. See the [baseline procedure](QUALITY.md#performance-baseline). |
 | Innovation | Independent research produced three proposals for keyboard workflows, profile recovery and Studio preflight. See the [innovation backlog](INNOVATION.md). |
 
-## Compatibility and blockers
+## Compatibility evidence from the initial Foundation session
 
 | Component | Evidence |
 | --- | --- |
 | Cloud toolchain | Debian 13 x86-64, Git 2.56.1, Node 24.22.3, npm 11.19.1, Python 3.12.14 and Codex CLI 0.172.0-alpha.2. Default Java is 21.0.13. A checksum-verified JDK 25.0.5.1 was used from temporary storage. Rust, Cargo and the native GTK3/WebKitGTK development libraries were unavailable. |
 | Minecraft and Fabric | Fabric's [exact-target example](https://github.com/FabricMC/fabric-example-mod/tree/177067b64ae9928e4e1ad67b4ec83250d5d6e7d9) uses 26.1.2, Java 25, Loader 0.20.1 and Gradle 9.8.2. The game is unobfuscated and the plugin ID is `net.fabricmc.fabric-loom`. The example uses a Loom snapshot. Nexora pins the [stable Loom 1.19.7 candidate](https://github.com/FabricMC/fabric-loom/tree/v1.19.7). Fabric API [0.155.4+26.1.2](https://github.com/FabricMC/fabric/blob/0.155.4%2B26.1.2/gradle.properties) is optional for this slice. Fabric Maven and Meta as well as Mojang's game hosts returned proxy CONNECT 403; the direct manifest, full build and graphical boot remain unverified. |
-| Desktop stack | Node is usable for frontend work. Tauri v2 with React, TypeScript and Rust remains the proposed stack. Native Tauri must be built and exercised on the chosen OS. [Tauri v2 prerequisites](https://github.com/tauri-apps/tauri-docs/blob/v2/src/content/docs/start/prerequisites.mdx) |
+| Desktop stack | The handover proposed Tauri v2 with React, TypeScript and Rust. Node was available for frontend work. [Tauri v2 prerequisites](https://github.com/tauri-apps/tauri-docs/blob/v2/src/content/docs/start/prerequisites.mdx) |
 | Microsoft account | Official guidance supports public-client registration for personal Microsoft accounts and system-browser authorisation code flow with PKCE S256 and state. Store credentials in the native vault and keep them out of the renderer. Review the Minecraft app approval route and verify Xbox trust exchange, Minecraft entitlement and Java profile as distinct checks before enabling Play. No account or borrowed application ID was used. [Microsoft app registration](https://github.com/MicrosoftDocs/entra-docs/blob/abc5c8960ade5b5e9957b6a23bc76806077bef71/docs/identity-platform/quickstart-register-app.md) · [OAuth flow](https://github.com/MicrosoftDocs/entra-docs/blob/abc5c8960ade5b5e9957b6a23bc76806077bef71/docs/identity-platform/v2-oauth2-auth-code-flow.md) · [Minecraft app review](https://aka.ms/mce-reviewappid) · [Prism implementation reference](https://github.com/PrismLauncher/PrismLauncher/blob/2dc9d80eb8054303bc6b96161897448997ab1511/launcher/minecraft/auth/AuthFlow.cpp) |
 | Modrinth | The supported v2 API provides anonymous search and project versions. Send an identifying User-Agent, honour rate-limit headers, apply Fabric and 26.1.2 filters, and recheck loader, game version, client environment and dependencies on the chosen version. Stage and verify size/hash before atomic installation. Live API and terms access returned CONNECT 403. [Modrinth v2 source](https://github.com/modrinth/code/blob/a15467a5c4f2de4385d2a53f28928beb0f805cec/apps/labrinth/src/api_v2_description.md) · [Project version route](https://github.com/modrinth/code/blob/a15467a5c4f2de4385d2a53f28928beb0f805cec/apps/labrinth/src/routes/v2/versions.rs) |
 | Baritone | Upstream v1.18.0 explicitly targets Minecraft 26.1.2 and Java 25. The published Fabric API JAR matched GitHub's SHA-256 and declares Minecraft `26.1.*` plus Loader `>=0.19.3`. Nexora runtime compatibility remains untested. Baritone declares LGPL 3.0 and embeds native `nether-pathfinder` 1.6, whose redistribution rights remain unverified. Keep this optional and outside Foundation. [Baritone release and tagged build](https://github.com/cabaletta/baritone/releases/tag/v1.18.0) · [Tagged build properties](https://github.com/cabaletta/baritone/blob/v1.18.0/gradle.properties) · [Native dependency](https://github.com/babbaj/nether-pathfinder/tree/v1.6) |
 
-## Verification record
+## Initial local verification record
 
 | Check performed | Outcome |
 | --- | --- |
@@ -48,17 +69,17 @@ and record-by-demonstration product requirements are in force.
 
 ## Next gates and founder decisions
 
-1. Confirm the initial desktop OS and approve or revise the proposed
-   Tauri/React/TypeScript/Rust stack. The first slice is Home and Profiles with
-   real create, rename, select and restart persistence in independent local
-   instances. See the [prioritised backlog](ROADMAP.md#foundation-backlog).
-2. Resolve official artifact access in an authorised build environment and
-   run the clean Fabric build and local graphical smoke at 26.1.2.
+1. Run the native launcher window smoke on macOS, then implement Home and
+   Profiles with real create, rename, select and restart persistence in
+   independent local instances. [Foundation backlog](ROADMAP.md#foundation-backlog)
+2. Obtain a macOS installer matrix result and run the packaged executable on
+   macOS. Use the hosted Fabric build to perform the graphical Minecraft
+   26.1.2 smoke on a suitable development machine.
 3. Before account implementation, confirm the registration owner and review
    Minecraft's application approval route. Before public distribution,
    confirm project licensing, branding clearance and applicable policies.
 
-## Installer follow-up · NX-013 to NX-015
+## Earlier installer follow-up · NX-013 to NX-015
 
 The founder requested a simple installation and update path for the current
 Fabric build. `installer/` adds standalone offline packages for Windows,
@@ -74,10 +95,10 @@ interface at commit `cb9523bc29ef775c50b6aef5e43bc56927cd8e67`. The JAR
 includes Nexora code and metadata. Its SHA-256 is
 `f43d9a20a744f9317c71f773b3ccbdc33e8f5462e1027d599eeddca0888862a2`.
 The release specialist reproduced the JAR and ran its startup marker in a
-standalone JVM. Loom resolution and Minecraft boot remain pending.
+standalone JVM. Loom resolution was blocked during that session.
 
 The installer uses Go 1.26.12 standard library and Python 3.12 packaging.
-It is independent of the proposed desktop launcher stack. See the
+It builds separately from the desktop launcher. See the
 [installation and packaging guide](../installer/README.md). Hosted CI will
 build from the normal Loom output. The offline builds require an existing
 Minecraft and Fabric installation. A published signed update feed remains

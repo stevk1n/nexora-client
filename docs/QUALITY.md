@@ -29,7 +29,8 @@ close and reopen the window. Verify both profiles and selection persisted,
 and check each instance uses a unique directory. Repeat with a write failure
 and confirm prior data survives and the draft can be retried. Review at
 1280×800, 960×600 and 200% scaling, with reduced motion and the target OS's
-screen reader. Capture screenshots and record the driver, OS and result.
+screen reader. Start with VoiceOver on macOS. Capture screenshots and record
+the driver, OS and result.
 
 Use a developer machine for the [Fabric boot check](../client/README.md).
 When the approved Nexora OAuth flow is available, use a legitimate owner
