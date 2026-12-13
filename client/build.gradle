@@ -1,0 +1,32 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = '0.0.1'
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+}
+
+processResources {
+    def modMetadata = [
+        version: project.version.toString(),
+        minecraftVersion: minecraft_version,
+        loaderVersion: loader_version,
+    ]
+    inputs.properties(modMetadata)
+    filesMatching('fabric.mod.json') {
+        expand(modMetadata)
+    }
+}

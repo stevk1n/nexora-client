@@ -1,0 +1,2 @@
+# Contributing
+Read AGENTS.md. Use task IDs, scoped branches and small reviewable commits; no destructive Git actions. Document setup/build/test commands as they become real. Write tests with features and regression tests for fixes. No unapproved production dependencies; record rationale and licence. Ask before external writes or public sharing. Maintain changelog and status. Keep secrets, game data, binaries and logs out of Git. Project licence undecided; do not assume open-source distribution rights.

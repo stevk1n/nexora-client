@@ -1,0 +1,29 @@
+# Local state / credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.log
+credentials.json
+accounts.json
+.run/
+run/
+instances/
+.minecraft/
+*.jar
+# Build caches
+.gradle/
+build/
+node_modules/
+dist/
+target/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+# Wrapper JAR may be deliberately committed only after verifying provenance
+!**/gradle/wrapper/gradle-wrapper.jar
+__pycache__/
+.venv/

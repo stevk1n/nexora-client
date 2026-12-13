@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "nexora_foundation",
+  "version": "${version}",
+  "name": "Nexora Foundation",
+  "description": "Client entry point for the Nexora foundation boot check.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.nexora.foundation.NexoraFoundation"]
+  },
+  "depends": {
+    "fabricloader": ">=${loaderVersion}",
+    "minecraft": "=${minecraftVersion}",
+    "java": ">=25"
+  }
+}

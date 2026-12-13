@@ -1,0 +1,2 @@
+# Development only. The profile schema has no runtime dependency.
+jsonschema==4.26.0

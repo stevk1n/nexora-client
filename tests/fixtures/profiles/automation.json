@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "5f957923-4091-4d77-90a0-dd881a482824",
+  "name": "Private world",
+  "minecraftVersion": "26.1.2",
+  "loader": "fabric",
+  "kind": "automation"
+}

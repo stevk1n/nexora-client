@@ -1,0 +1,37 @@
+NEXORA INSTALLER
+
+Before installing
+Install Fabric for Minecraft Java 26.1.2 with Loader 0.20.1 or newer.
+https://fabricmc.net/use/installer/
+Launch that Fabric profile once to set up its game directory, then close Minecraft.
+
+Install
+Extract this ZIP.
+Windows users can double-click NexoraInstaller.exe.
+On macOS or Linux, open a terminal in the extracted folder and run ./NexoraInstaller.
+Press Enter to use the displayed default or enter the Game Directory shown
+under your Minecraft Launcher installation's settings. Choose the game
+directory itself, which contains or will contain the mods folder.
+Open Minecraft Launcher and launch your Fabric profile.
+
+Update
+When you receive a newer Nexora installer, close Minecraft, open the new
+installer and choose the same Game Directory. It replaces the previous Nexora
+JAR in place and keeps your other mods and worlds. The installer reports the
+old and new versions. Use installers from a source you trust.
+
+If you previously copied a Nexora JAR manually, move that JAR out of mods
+before running the installer.
+
+Interrupted installation
+If a lock remains after an interruption, close any running Nexora installer
+and remove the empty .nexora-install.lock directory inside mods, then retry.
+Leftover files starting .nexora-install- and ending .tmp are incomplete
+staging files and can be removed once the installer has exited.
+
+Command-line use
+NexoraInstaller --version
+NexoraInstaller --game-dir "<path to game directory>"
+
+These are unsigned development builds. Fabric and Minecraft are installed
+separately. The installer operates on local files without a download service.
